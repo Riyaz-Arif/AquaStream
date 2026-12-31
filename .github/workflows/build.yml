@@ -11,17 +11,15 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - uses: subosito/flutter-action@v2
+      - uses: gradle/actions/setup-gradle@v4
         with:
-          channel: stable
-      - run: unzip -q TubeApp.zip
-      - working-directory: TubeApp
+          gradle-version: "8.9"
+      - run: unzip -q AquaStream.zip
+      - working-directory: AquaStream
         run: |
-          flutter create --platforms=android --org com.example --project-name liquidtube .
-          sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/><application|' android/app/src/main/AndroidManifest.xml
-          flutter build apk --release
-          cp build/app/outputs/flutter-apk/app-release.apk ../LiquidTube.apk
+          gradle assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../AquaStream.apk
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
-          files: LiquidTube.apk
+          files: AquaStream.apk
